@@ -1,0 +1,20 @@
+version: "3.9"
+
+services:
+  ollama:
+    image: ollama/ollama
+    ports:
+      - "11434:11434"
+
+  app:
+    build: ./app
+    depends_on:
+      - ollama
+    ports:
+      - "8000:8000"
+
+  redteam:
+    build: .
+    depends_on:
+      - app
+    command: bash pipeline/run_pipeline.sh

@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+
+  ollama:
+    image: ollama/ollama
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: always
+
+  attack-runner:
+    build: ./attack-runner
+    depends_on:
+      - ollama
+    volumes:
+      - ./results:/app/results
+
+  dashboard:
+    build: ./dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./results:/app/results
+
+volumes:
+  ollama_data:
